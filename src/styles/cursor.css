@@ -1,0 +1,42 @@
+/* ===== Custom cursor ===== */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-light);
+  top: 0; left: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor-ring {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--primary);
+  top: 0; left: 0;
+  transition: opacity 0.2s, border-color 0.2s, transform 0.1s;
+  opacity: 0.6;
+}
+
+.cursor-dot.cursor-hover {
+  transform: scale(0) !important;
+}
+
+.cursor-ring.cursor-hover {
+  width: 40px; height: 40px;
+  border-color: var(--accent);
+  opacity: 1;
+  mix-blend-mode: normal;
+  background: rgba(6, 182, 212, 0.08);
+}
+
+@media (hover: none) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
