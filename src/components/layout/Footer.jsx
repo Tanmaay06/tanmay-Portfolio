@@ -1,57 +1,84 @@
-import { Mail, Code2, Heart } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../ui/SocialIcons';
-import { Link } from 'react-scroll';
-import { personal, navLinks } from '../../data/config';
+import { personal } from '../../data/config';
 import './Footer.css';
 
-export default function Footer() {
-  const year = new Date().getFullYear();
+const CURRENT_YEAR = new Date().getFullYear();
+
+export default function Footer({ onNavigate }) {
+  const year = CURRENT_YEAR;
+
   return (
-    <footer className="footer" role="contentinfo">
+    <footer className="site-footer" role="contentinfo">
       <div className="container">
-        <div className="footer__inner">
-          {/* Brand */}
-          <div className="footer__brand">
-            <div className="footer__logo">
-              <Code2 size={18} />
-              <span>{personal.firstName}<span style={{ color: 'var(--primary)' }}>.</span></span>
-            </div>
-            <p className="footer__tagline">{personal.tagline}</p>
+        <div className="footer-top">
+          {/* Col 1: Brand Block */}
+          <div className="footer-brand">
+            <button
+              type="button"
+              onClick={() => onNavigate('home', 'hero')}
+              className="navbar__logo"
+              aria-label="Back to top"
+            >
+              <span className="brand-mark" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                  <path d="M2 2H14V6H10V14H6V6H2V2Z" fill="#050507" />
+                </svg>
+              </span>
+              <span className="navbar__logo-text">{personal.firstName.toUpperCase()}</span>
+            </button>
+            <p className="footer-bio">{personal.tagline}</p>
+            <p className="footer-hours">
+              MUMBAI · INDIA &nbsp;·&nbsp; MON–SAT · 09:00–19:00 IST
+            </p>
             <div className="footer__social">
-              <a href={personal.github}   target="_blank" rel="noopener noreferrer" aria-label="GitHub"   className="footer__social-link"><GitHubIcon   size={18}/></a>
-              <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer__social-link"><LinkedInIcon size={18}/></a>
-              <a href={`mailto:${personal.email}`}                                  aria-label="Email"    className="footer__social-link"><Mail         size={18}/></a>
+              {personal.github && <a href={personal.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="footer__social-link"><GitHubIcon size={16} /></a>}
+              {personal.linkedin && <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="footer__social-link"><LinkedInIcon size={16} /></a>}
+              {personal.email && <a href={`mailto:${personal.email}`} aria-label="Email" className="footer__social-link"><Mail size={16} /></a>}
             </div>
           </div>
 
-          {/* Links */}
-          <nav className="footer__nav" aria-label="Footer navigation">
-            <p className="footer__nav-title">Navigation</p>
+          {/* Col 2: Portfolio */}
+          <nav className="footer-col" aria-label="Portfolio sections">
+            <p className="footer-col-title">PORTFOLIO</p>
             <ul>
-              {navLinks.map(link => (
-                <li key={link.to}>
-                  <Link to={link.to} smooth duration={600} offset={-72} className="footer__nav-link">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+              <li><button type="button" onClick={() => onNavigate('home', 'about')} className="footer-link">About Me</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'skills')} className="footer-link">Tech Stack</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'experience')} className="footer-link">Experience</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'achievements')} className="footer-link">Achievements</button></li>
             </ul>
           </nav>
 
-          {/* Contact */}
-          <div className="footer__contact">
-            <p className="footer__nav-title">Get In Touch</p>
-            <a href={`mailto:${personal.email}`}   className="footer__contact-item"><Mail size={14}/> {personal.email}</a>
-            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="footer__contact-item"><LinkedInIcon size={14}/> LinkedIn</a>
-            <a href={personal.github}   target="_blank" rel="noopener noreferrer" className="footer__contact-item"><GitHubIcon   size={14}/> GitHub</a>
-          </div>
+          {/* Col 3: Work */}
+          <nav className="footer-col" aria-label="Selected work">
+            <p className="footer-col-title">WORK</p>
+            <ul>
+              <li><button type="button" onClick={() => onNavigate('home', 'projects')} className="footer-link">Selected Projects</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'projects')} className="footer-link">Caairmate</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'projects')} className="footer-link">DHANX AI</button></li>
+              <li><button type="button" onClick={() => onNavigate('home', 'projects')} className="footer-link">AI Professor</button></li>
+            </ul>
+          </nav>
+
+          {/* Col 4: Connect */}
+          <nav className="footer-col" aria-label="Connect">
+            <p className="footer-col-title">CONNECT</p>
+            <ul>
+              <li><button type="button" onClick={() => onNavigate('contact', 'intake')} className="footer-link footer-link--lime">Start a Project</button></li>
+              <li><button type="button" onClick={() => onNavigate('contact', 'channels')} className="footer-link">Contact Channels</button></li>
+              {personal.resume && <li><a href={personal.resume} download className="footer-link">Download Resume</a></li>}
+              {personal.email && <li><a href={`mailto:${personal.email}`} className="footer-link">{personal.email}</a></li>}
+            </ul>
+          </nav>
         </div>
 
-        <div className="footer__bottom">
-          <div className="divider" style={{ marginBottom: 'var(--space-lg)' }} />
-          <p>
-            &copy; {year} {personal.name}. Built with <Heart size={12} style={{ display:'inline', color:'var(--danger)', verticalAlign:'middle' }} /> and React.
-          </p>
+        <div className="footer-bottom">
+          <p>&copy; {year} {personal.name.toUpperCase()} &nbsp;·&nbsp; FULL STACK DEVELOPER &nbsp;·&nbsp; MUMBAI, IN</p>
+          <div className="footer-legal">
+            <button type="button" onClick={() => onNavigate('home', 'hero')} className="footer-legal-link">INDEX</button>
+            <button type="button" onClick={() => onNavigate('contact', 'intake')} className="footer-legal-link">INTAKE</button>
+            <a href={personal.github} target="_blank" rel="noopener noreferrer" className="footer-legal-link">GITHUB</a>
+          </div>
         </div>
       </div>
     </footer>

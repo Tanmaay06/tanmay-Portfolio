@@ -5,15 +5,19 @@ export default function CustomCursor() {
   const cursorRing = useRef(null);
 
   useEffect(() => {
-    // Only show on pointer devices
-    if (window.matchMedia('(hover: none)').matches) return;
+    if (
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
 
     const dot = cursorDot.current;
     const ring = cursorRing.current;
     if (!dot || !ring) return;
 
-    let mouseX = 0, mouseY = 0;
-    let ringX = 0, ringY = 0;
+    let mouseX = -100, mouseY = -100;
+    let ringX = -100, ringY = -100;
     let animFrame;
 
     const onMove = (e) => {
@@ -23,32 +27,37 @@ export default function CustomCursor() {
     };
 
     const animate = () => {
-      ringX += (mouseX - ringX) * 0.12;
-      ringY += (mouseY - ringY) * 0.12;
-      ring.style.transform = `translate(${ringX - 20}px, ${ringY - 20}px)`;
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+      ring.style.transform = `translate(${ringX - 19}px, ${ringY - 19}px)`;
       animFrame = requestAnimationFrame(animate);
     };
 
-    const onEnterLink = () => {
-      ring.classList.add('cursor-hover');
-      dot.classList.add('cursor-hover');
+    const interactiveSelector = 'a, button, select, input, textarea, [role="button"], [data-cursor-hover]';
+
+    const onOver = (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        ring.classList.add('cursor-hover');
+        dot.classList.add('cursor-hover');
+      }
     };
-    const onLeaveLink = () => {
-      ring.classList.remove('cursor-hover');
-      dot.classList.remove('cursor-hover');
+
+    const onOut = (e) => {
+      if (e.target.closest(interactiveSelector)) {
+        ring.classList.remove('cursor-hover');
+        dot.classList.remove('cursor-hover');
+      }
     };
 
     document.addEventListener('mousemove', onMove);
+    document.addEventListener('mouseover', onOver);
+    document.addEventListener('mouseout', onOut);
     animFrame = requestAnimationFrame(animate);
-
-    const links = document.querySelectorAll('a, button, [role="button"], input, textarea, [data-cursor-hover]');
-    links.forEach(el => {
-      el.addEventListener('mouseenter', onEnterLink);
-      el.addEventListener('mouseleave', onLeaveLink);
-    });
 
     return () => {
       document.removeEventListener('mousemove', onMove);
+      document.removeEventListener('mouseover', onOver);
+      document.removeEventListener('mouseout', onOut);
       cancelAnimationFrame(animFrame);
     };
   }, []);

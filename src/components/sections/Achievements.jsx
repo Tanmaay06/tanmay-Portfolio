@@ -1,50 +1,69 @@
 import { motion } from 'framer-motion';
 import { Award, Trophy, MessageSquare, Users, Heart, ExternalLink } from 'lucide-react';
 import { certifications, achievements } from '../../data/config';
-import { FadeInUp, StaggerContainer, StaggerItem } from '../animations/Animated';
+import { FadeInUp } from '../animations/Animated';
 import './Achievements.css';
 
 const iconMap = {
-  Trophy, MessageSquare, Users, Heart, Award,
+  Trophy,
+  MessageSquare,
+  Users,
+  Heart,
+  Award,
 };
 
 function AchievementIcon({ name }) {
   const Icon = iconMap[name] || Award;
-  return <Icon size={24} />;
+  return <Icon size={20} />;
 }
 
 export default function Achievements() {
+  const stackFocus = [
+    'REACT.JS',
+    'PYTHON',
+    'FLASK',
+    'REST APIS',
+    'MYSQL',
+    'DATA ANALYSIS',
+  ];
+
   return (
     <section id="achievements" className="section achievements" aria-labelledby="achievements-title">
       <div className="container">
         <FadeInUp>
-          <span className="section-label"><Award size={12}/> Certifications & Achievements</span>
-          <h2 className="section-title" id="achievements-title">
-            Recognition &amp; <span className="gradient-text">Milestones</span>
-          </h2>
-          <p className="section-subtitle">
-            Certifications earned and activities that reflect my growth beyond the classroom.
-          </p>
+          <div className="section-head section-head--split">
+            <div>
+              <span className="eyebrow">
+                <span className="eyebrow-dot" />
+                Certifications &amp; Recognition
+              </span>
+              <h2 className="section-title" id="achievements-title">
+                CREDENTIALS &amp; MILESTONES.
+              </h2>
+            </div>
+            <p className="section-subtitle">
+              Verified certifications, hackathon finals, and community leadership beyond coursework.
+            </p>
+          </div>
         </FadeInUp>
 
         {/* Certifications */}
-        <FadeInUp delay={0.1} style={{ marginTop: 'var(--space-3xl)' }}>
-          <h3 className="achievements__sub-title">Certifications</h3>
+        <FadeInUp delay={0.08}>
+          <h3 className="achievements__sub-title">CERTIFICATIONS</h3>
           <div className="certs__grid">
             {certifications.map((cert, i) => (
               <motion.div
                 key={cert.id}
                 className="cert-card card"
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: i * 0.08, duration: 0.45 }}
                 whileHover={{ y: -4 }}
               >
-                {/* Certificate image placeholder */}
                 <div className="cert-card__image">
-                  <Award size={36} style={{ color: 'var(--primary-light)', opacity: 0.4 }} />
-                  <span className="cert-card__placeholder-text">Certificate Image</span>
+                  <Award size={30} className="cert-card__icon" />
+                  <span className="cert-card__placeholder-text">Certificate Image Placeholder</span>
                 </div>
                 <div className="cert-card__body">
                   <h4 className="cert-card__title">{cert.title}</h4>
@@ -56,7 +75,12 @@ export default function Achievements() {
                     )}
                   </div>
                   {cert.link !== '#' && (
-                    <a href={cert.link} target="_blank" rel="noopener noreferrer" className="cert-card__link">
+                    <a
+                      href={cert.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cert-card__link"
+                    >
                       <ExternalLink size={12} /> Verify Certificate
                     </a>
                   )}
@@ -67,18 +91,18 @@ export default function Achievements() {
         </FadeInUp>
 
         {/* Achievements */}
-        <FadeInUp delay={0.15} style={{ marginTop: 'var(--space-3xl)' }}>
-          <h3 className="achievements__sub-title">Activities &amp; Achievements</h3>
+        <FadeInUp delay={0.12} style={{ marginTop: 'var(--space-2xl)' }}>
+          <h3 className="achievements__sub-title">ACTIVITIES &amp; ACHIEVEMENTS</h3>
           <div className="achievements__grid">
             {achievements.map((item, i) => (
               <motion.div
                 key={item.id}
                 className="achievement-card card"
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.08, duration: 0.5 }}
-                whileHover={{ y: -4, borderColor: 'var(--border-hover)' }}
+                transition={{ delay: i * 0.06, duration: 0.45 }}
+                whileHover={{ y: -3 }}
               >
                 <div className="achievement-card__icon-wrap">
                   <AchievementIcon name={item.icon} />
@@ -86,7 +110,7 @@ export default function Achievements() {
                 <div className="achievement-card__content">
                   <div className="achievement-card__header">
                     <h4 className="achievement-card__title">{item.title}</h4>
-                    <span className="tag achievement-card__type">{item.type}</span>
+                    <span className="tag">{item.type}</span>
                   </div>
                   <p className="achievement-card__desc">{item.description}</p>
                   <span className="achievement-card__date">{item.date}</span>
@@ -95,6 +119,18 @@ export default function Achievements() {
             ))}
           </div>
         </FadeInUp>
+
+        {/* Brivon Press/Focus Strip */}
+        <div className="press-strip" aria-label="Core engineering disciplines">
+          <span className="press-strip__label">Core Focus · Stack</span>
+          <div className="press-strip__items">
+            {stackFocus.map((name) => (
+              <span key={name} className="press-strip__name">
+                {name}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

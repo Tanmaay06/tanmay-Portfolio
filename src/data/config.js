@@ -14,11 +14,11 @@ I enjoy working across the complete application development process, from design
 
 My goal is to continuously improve my technical skills while building meaningful applications that solve real-world problems.`,
   location: "Mumbai, India",
-  email: "your.email@example.com",          // TODO: Replace with actual email
-  linkedin: "https://linkedin.com/in/your-profile",  // TODO: Replace with actual LinkedIn
-  github: "https://github.com/your-username",         // TODO: Replace with actual GitHub
-  resume: "/resume.pdf",                              // TODO: Place resume PDF in /public folder
-  avatar: "/avatar.jpg",                              // TODO: Place profile photo in /public folder
+  email: "mhatretanmay12@gmail.com",
+  linkedin: "https://www.linkedin.com/in/tanmay-mhatre-956a25310",
+  github: "https://github.com/Tanmaay06",
+  resume: "",                                             // Add /resume.pdf after placing a verified PDF
+  avatar: "",                                             // Add /avatar.jpg after placing a verified portrait
 };
 
 export const typewriterRoles = [
@@ -28,59 +28,68 @@ export const typewriterRoles = [
   "Problem Solver",
 ];
 
+// Keep placeholders editable until exact numbers are supplied
 export const stats = [
-  { label: "Projects Completed", value: "10+", icon: "Code2" },
-  { label: "Technologies Learned", value: "15+", icon: "Layers" },
-  { label: "Hackathons Participated", value: "2+", icon: "Trophy" },
-  { label: "Certifications Earned", value: "2+", icon: "Award" },
+  { label: "Projects Completed", value: "04+", displayNum: "04", suffix: "+", sub: "End-to-end applications built", icon: "Code2" },
+  { label: "Technologies Learned", value: "12+", displayNum: "12", suffix: "+", sub: "Frontend, backend & databases", icon: "Layers" },
+  { label: "Hackathons Participated", value: "01+", displayNum: "01", suffix: "+", sub: "24-hour Top 8 finalist", icon: "Trophy" },
+  { label: "Certifications Earned", value: "02", displayNum: "02", suffix: "", sub: "Python & Cyber Security", icon: "Award" },
 ];
 
 export const education = [
   {
     degree: "Bachelor of Engineering — Computer Engineering",
-    institution: "Your College Name",   // TODO: Replace
-    duration: "2022 – 2026",             // TODO: Replace
-    grade: "CGPA: X.XX",                // TODO: Replace
+    institution: "Education details to be confirmed",
+    duration: "2022 – 2026",
+    grade: "",
   },
   {
     degree: "Diploma in Computer Engineering",
-    institution: "Your Polytechnic Name", // TODO: Replace
-    duration: "2019 – 2022",              // TODO: Replace
-    grade: "Percentage: XX%",             // TODO: Replace
+    institution: "Education details to be confirmed",
+    duration: "2019 – 2022",
+    grade: "",
   },
 ];
 
 export const skills = [
   {
     category: "Frontend",
+    code: "01",
+    summary: "Responsive UI architecture, component systems, and interactive motion.",
     items: [
-      { name: "React.js",    icon: "⚛️",  level: 85 },
-      { name: "JavaScript",  icon: "🟡",  level: 80 },
-      { name: "HTML5",       icon: "🔶",  level: 90 },
-      { name: "CSS3",        icon: "🔷",  level: 85 },
+      { name: "React.js",   icon: "⚛️" },
+      { name: "JavaScript", icon: "JS" },
+      { name: "HTML5",      icon: "H5" },
+      { name: "CSS3",       icon: "C3" },
     ],
   },
   {
     category: "Backend",
+    code: "02",
+    summary: "RESTful API design, server routing, business logic, and AI workflows.",
     items: [
-      { name: "Python",      icon: "🐍",  level: 80 },
-      { name: "Flask",       icon: "🌶️",  level: 75 },
-      { name: "REST APIs",   icon: "🔗",  level: 78 },
+      { name: "Python",     icon: "PY" },
+      { name: "Flask",      icon: "FL" },
+      { name: "REST APIs",  icon: "API" },
     ],
   },
   {
     category: "Database",
+    code: "03",
+    summary: "Relational schema modeling, structured queries, and data integrity.",
     items: [
-      { name: "MySQL",       icon: "🐬",  level: 75 },
-      { name: "SQL",         icon: "📊",  level: 78 },
+      { name: "MySQL",      icon: "MY" },
+      { name: "SQL",        icon: "SQL" },
     ],
   },
   {
     category: "Tools",
+    code: "04",
+    summary: "Version control, collaborative workflows, and daily engineering environment.",
     items: [
-      { name: "Git",         icon: "🔀",  level: 80 },
-      { name: "GitHub",      icon: "🐙",  level: 82 },
-      { name: "VS Code",     icon: "💙",  level: 90 },
+      { name: "Git",        icon: "GIT" },
+      { name: "GitHub",     icon: "GH" },
+      { name: "VS Code",    icon: "VS" },
     ],
   },
 ];
@@ -88,6 +97,8 @@ export const skills = [
 export const projects = [
   {
     id: 1,
+    code: "01",
+    category: "LEAD · CAPSTONE",
     title: "Caairmate",
     subtitle: "Diploma Final Year Project",
     description:
@@ -107,16 +118,19 @@ export const projects = [
     image: "/projects/caairmate.png",   // TODO: Add project screenshot
     status: "Completed",
     featured: true,
+    gridSize: "lg",
   },
   {
     id: 2,
+    code: "02",
+    category: "AI · FINTECH",
     title: "DHANX",
     subtitle: "AI Personal Finance System",
     description:
       "An AI-powered personal finance management platform designed to help users manage financial activities, track expenses, and understand spending patterns through intelligent insights.",
     longDescription:
-      "DHANX is an AI-powered personal finance platform that empowers users to take control of their financial lives. It features intelligent expense tracking, budget management, and AI-driven spending analysis to provide actionable financial insights. The system uses machine learning to identify patterns and help users make better financial decisions.",
-    role: "Developer",
+      "DHANX is an AI-powered personal finance platform that empowers users to take control of their financial lives. It features intelligent expense tracking, budget management, and AI-driven spending analysis to provide actionable financial insights and help users make better financial decisions.",
+    role: "Full Stack Developer",
     technologies: ["Technology Stack — TBD"],  // TODO: Add actual tech stack
     features: [
       "Expense tracking and categorization",
@@ -129,15 +143,18 @@ export const projects = [
     image: "/projects/dhanx.png",        // TODO: Add project screenshot
     status: "Completed",
     featured: true,
+    gridSize: "md",
   },
   {
     id: 3,
+    code: "03",
+    category: "AI · EDTECH",
     title: "AI Professor",
     subtitle: "Smart Study Assistant",
     description:
       "An AI-powered study assistant that helps students understand academic concepts, process uploaded study materials, and provides syllabus-based intelligent explanations.",
     longDescription:
-      "AI Professor is an intelligent study companion built using React and Python/Flask with ChromaDB for vector-based document retrieval. Students can upload PDF textbooks, lecture notes, or syllabi and ask natural language questions. The system processes documents, stores them in a vector database, and returns contextually accurate AI-powered explanations — making studying more efficient and interactive.",
+      "AI Professor is an intelligent study companion built using React and Python/Flask with ChromaDB for vector-based document retrieval. Students can upload PDF textbooks, lecture notes, or syllabi and ask natural language questions. The system processes documents, stores them in a vector database, and returns contextually accurate AI-powered explanations.",
     role: "Developer",
     technologies: ["React", "Python", "Flask", "ChromaDB"],  // TODO: Add all dependencies
     features: [
@@ -151,15 +168,18 @@ export const projects = [
     image: "/projects/ai-professor.png", // TODO: Add project screenshot
     status: "Completed",
     featured: true,
+    gridSize: "md",
   },
   {
     id: 4,
+    code: "04",
+    category: "FULL STACK · HEALTH",
     title: "Blood Bank Management System",
     subtitle: "Web-Based Healthcare Platform",
     description:
       "A web-based system for managing blood donors, blood stock inventory, recipients, and blood requests with a comprehensive admin dashboard.",
     longDescription:
-      "The Blood Bank Management System is a full-stack web application designed to digitize and streamline blood bank operations. It provides separate interfaces for donors, recipients, and administrators. Key features include donor registration and management, real-time blood stock tracking by type, recipient management, and a blood request workflow with status tracking.",
+      "The Blood Bank Management System is a full-stack web application designed to digitize and streamline blood bank operations. It provides separate interfaces for donors, recipients, and administrators, including donor registration, real-time blood stock tracking by type, recipient management, and a blood request tracking workflow.",
     role: "Full Stack Developer",
     technologies: ["React", "Python", "Flask", "MySQL"],
     features: [
@@ -172,7 +192,8 @@ export const projects = [
     live: "#",            // TODO: Replace
     image: "/projects/blood-bank.png",   // TODO: Add project screenshot
     status: "Completed",
-    featured: false,
+    featured: true,
+    gridSize: "lg",
   },
 ];
 
@@ -196,24 +217,33 @@ export const experience = [
   },
 ];
 
+export const workflowSteps = [
+  { step: "Step 01", title: "Discovery",    detail: "Problem framing, user requirements & scope alignment" },
+  { step: "Step 02", title: "Architecture", detail: "Database schema, REST API contracts & component map" },
+  { step: "Step 03", title: "Interface",    detail: "Responsive React UI with accessible interactions" },
+  { step: "Step 04", title: "Backend",      detail: "Python & Flask API endpoints + MySQL integration" },
+  { step: "Step 05", title: "Verification", detail: "Edge-case testing, validation & performance checks" },
+  { step: "Step 06", title: "Delivery",     detail: "Clean Git history, documentation & live deployment" },
+];
+
 export const certifications = [
   {
     id: 1,
     title: "Python Programming",
-    issuer: "Issuing Organization",         // TODO: Add actual issuer
-    date: "Month Year",                     // TODO: Add actual date
-    credentialId: "XXXX-XXXX",             // TODO: Add if available
-    image: "/certs/python-cert.png",        // TODO: Add certificate image
-    link: "#",                              // TODO: Add verification link
+    issuer: "Issuing Organization",          // TODO: Add actual issuer
+    date: "Month Year",                      // TODO: Add actual date
+    credentialId: "XXXX-XXXX",               // TODO: Add if available
+    image: "/certs/python-cert.png",         // TODO: Add certificate image
+    link: "#",                               // TODO: Add verification link
   },
   {
     id: 2,
     title: "Cyber Security",
-    issuer: "Issuing Organization",         // TODO: Add actual issuer
-    date: "Month Year",                     // TODO: Add actual date
-    credentialId: "XXXX-XXXX",             // TODO: Add if available
+    issuer: "Issuing Organization",          // TODO: Add actual issuer
+    date: "Month Year",                      // TODO: Add actual date
+    credentialId: "XXXX-XXXX",               // TODO: Add if available
     image: "/certs/cyber-security-cert.png", // TODO: Add certificate image
-    link: "#",                              // TODO: Add verification link
+    link: "#",                               // TODO: Add verification link
   },
 ];
 
@@ -256,12 +286,56 @@ export const achievements = [
   },
 ];
 
+// Brivon Contact & Intake Template Data
+export const contactChannels = [
+  {
+    code: "01 / PROJECT BRIEF",
+    title: "FOR WEB & APP BUILDS.",
+    value: "your.email@example.com",
+    meta: "Full Stack · React + Flask · 24–48hr reply target",
+    href: "#intake",
+    highlight: false,
+  },
+  {
+    code: "02 / HIRING & ROLES",
+    title: "FOR RECRUITERS & TEAMS.",
+    value: "linkedin.com/in/your-profile",
+    meta: "Internships · Junior SDE · Full Stack Roles",
+    href: "https://linkedin.com/in/your-profile",
+    highlight: true,
+  },
+  {
+    code: "03 / CODE & OPEN SOURCE",
+    title: "FOR COLLABORATIONS.",
+    value: "github.com/your-username",
+    meta: "Hackathons · Repositories · Technical Reviews",
+    href: "https://github.com/your-username",
+    highlight: false,
+  },
+];
+
+export const intakeTiers = [
+  "Full Stack Web App — React + Flask + MySQL",
+  "Frontend / Interactive Landing Page",
+  "Backend REST API & Database Integration",
+  "AI / Document Assistant Integration",
+  "Internship or Full-Time Software Role",
+  "Not sure — please advise",
+];
+
+export const workingFacts = [
+  { label: "Location",     value: "Mumbai, Maharashtra, India" },
+  { label: "Work Mode",    value: "On-site (Mumbai) · Hybrid · Remote" },
+  { label: "Primary Stack", value: "React.js · Python · Flask · MySQL" },
+  { label: "Availability", value: "Open for Internships, SDE Roles & Projects" },
+];
+
 export const navLinks = [
-  { label: "Home",         to: "hero" },
-  { label: "About",        to: "about" },
-  { label: "Skills",       to: "skills" },
-  { label: "Projects",     to: "projects" },
+  { label: "Index",        to: "hero" },
+  { label: "About",        to: "introduction" },
+  { label: "Capabilities", to: "capabilities" },
+  { label: "Work",         to: "projects" },
+  { label: "Stack",        to: "tech" },
   { label: "Experience",   to: "experience" },
-  { label: "Achievements", to: "achievements" },
   { label: "Contact",      to: "contact" },
 ];

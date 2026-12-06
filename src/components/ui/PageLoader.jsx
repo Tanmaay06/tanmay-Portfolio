@@ -2,12 +2,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
 export default function PageLoader() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return false;
+    }
+    return true;
+  });
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1800);
+    if (!loading) return;
+    const timer = setTimeout(() => setLoading(false), 750);
     return () => clearTimeout(timer);
-  }, []);
+  }, [loading]);
 
   return (
     <AnimatePresence>
@@ -18,37 +24,36 @@ export default function PageLoader() {
           aria-label="Loading portfolio"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: 'easeInOut' }}
+          transition={{ duration: 0.35, ease: 'easeInOut' }}
           style={{
             position: 'fixed',
             inset: 0,
             zIndex: 10000,
-            background: 'var(--bg-primary)',
+            background: 'var(--ink-000)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '24px',
+            gap: '20px',
           }}
         >
-          {/* Logo / Initial */}
+          {/* Brivon-style Lime Square Mark */}
           <motion.div
-            initial={{ scale: 0.5, opacity: 0 }}
+            initial={{ scale: 0.7, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'backOut' }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
             style={{
-              width: '72px',
-              height: '72px',
-              borderRadius: '20px',
-              background: 'var(--gradient-primary)',
+              width: '60px',
+              height: '60px',
+              borderRadius: '14px',
+              background: 'var(--lime)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '2rem',
-              fontWeight: '800',
-              color: '#fff',
-              fontFamily: 'var(--font-sans)',
-              boxShadow: 'var(--shadow-glow)',
+              fontSize: '1.75rem',
+              fontWeight: '400',
+              color: 'var(--ink-000)',
+              fontFamily: 'var(--font-display)',
             }}
           >
             T
@@ -56,37 +61,34 @@ export default function PageLoader() {
 
           {/* Loading bar */}
           <div style={{
-            width: '200px',
-            height: '3px',
-            background: 'var(--bg-card)',
-            borderRadius: '9999px',
+            width: '180px',
+            height: '2px',
+            background: 'var(--ink-elev)',
+            borderRadius: '999px',
             overflow: 'hidden',
           }}>
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 1.5, ease: 'easeInOut' }}
+              transition={{ duration: 0.65, ease: 'easeInOut' }}
               style={{
                 height: '100%',
-                background: 'var(--gradient-primary)',
-                borderRadius: '9999px',
+                background: 'var(--lime)',
               }}
             />
           </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
+          <p
             style={{
-              color: 'var(--text-muted)',
-              fontSize: '0.85rem',
-              letterSpacing: '0.1em',
+              color: 'var(--paper-mute)',
+              fontSize: '0.72rem',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
               fontFamily: 'var(--font-mono)',
             }}
           >
-            Initializing...
-          </motion.p>
+            TANMAY.STUDIO · LOADING
+          </p>
         </motion.div>
       )}
     </AnimatePresence>

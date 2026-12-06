@@ -10,6 +10,7 @@ export default function ScrollProgress() {
       setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -18,13 +19,14 @@ export default function ScrollProgress() {
       aria-hidden="true"
       style={{
         position: 'fixed',
-        top: 0, left: 0,
-        height: '3px',
+        top: 0,
+        left: 0,
+        height: '2px',
         width: `${progress}%`,
-        background: 'var(--gradient-primary)',
+        background: 'var(--lime)',
         zIndex: 9999,
         transition: 'width 0.1s linear',
-        boxShadow: '0 0 10px rgba(99,102,241,0.6)',
+        boxShadow: '0 0 12px rgba(212, 255, 61, 0.5)',
       }}
     />
   );

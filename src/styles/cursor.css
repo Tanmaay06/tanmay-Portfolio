@@ -1,4 +1,4 @@
-/* ===== Custom cursor ===== */
+/* ===== Custom cursor (Brivon Electric Lime) ===== */
 .cursor-dot,
 .cursor-ring {
   position: fixed;
@@ -11,18 +11,20 @@
 .cursor-dot {
   width: 8px;
   height: 8px;
-  background: var(--primary-light);
-  top: 0; left: 0;
+  background: var(--lime);
+  top: 0;
+  left: 0;
   transition: opacity 0.2s;
 }
 
 .cursor-ring {
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid var(--primary);
-  top: 0; left: 0;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--lime);
+  top: 0;
+  left: 0;
   transition: opacity 0.2s, border-color 0.2s, transform 0.1s;
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 .cursor-dot.cursor-hover {
@@ -30,11 +32,12 @@
 }
 
 .cursor-ring.cursor-hover {
-  width: 40px; height: 40px;
-  border-color: var(--accent);
+  width: 44px;
+  height: 44px;
+  border-color: var(--lime);
   opacity: 1;
   mix-blend-mode: normal;
-  background: rgba(6, 182, 212, 0.08);
+  background: rgba(212, 255, 61, 0.08);
 }
 
 @media (hover: none) {

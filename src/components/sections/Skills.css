@@ -1,92 +1,157 @@
+.skills {
+  background: var(--ink-deep);
+  border-top: 1px solid var(--rule);
+}
+
 .skills__filters {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin: var(--space-xl) 0;
+  gap: 8px;
 }
 
 .skills__filter-btn {
-  padding: 8px 20px;
+  padding: 9px 18px;
   border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ink-card);
+  border: 1px solid var(--rule-strong);
+  color: var(--paper-soft);
   transition: var(--transition-fast);
 }
+
 .skills__filter-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary);
+  border-color: var(--lime);
+  color: var(--lime);
 }
+
 .skills__filter-btn--active {
-  background: var(--gradient-primary);
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 4px 16px rgba(99,102,241,0.3);
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink-000);
+  font-weight: 600;
 }
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
 }
 
 .skill-card {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-lg) var(--space-md);
-  cursor: default;
-  text-align: center;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--ink-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  transition: var(--transition-fast);
 }
 
-.skill-card__icon {
-  width: 52px; height: 52px;
-  border-radius: var(--radius-md);
-  background: var(--gradient-soft);
+.skill-card:hover {
+  border-color: var(--rule-lime);
+  background: var(--ink-elev);
+}
+
+.skill-card__code {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--ink-000);
+  border: 1px solid var(--rule-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
-  border: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lime);
+  flex-shrink: 0;
 }
 
 .skill-card__name {
-  font-size: 0.82rem;
+  font-size: 0.98rem;
   font-weight: 600;
-  color: var(--text-secondary);
+  color: var(--paper);
 }
 
-/* Category breakdown */
-.skills__categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-md);
-}
-
-.skills__category-card {
-  padding: var(--space-lg);
-}
-
-.skills__category-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--primary-light);
-  margin-bottom: var(--space-md);
-  text-transform: uppercase;
+.skill-card__cat {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-mute);
+  margin-top: 2px;
 }
 
-.skills__category-tags {
+/* Brivon 4-column discipline bento */
+.cap-bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+.cap-card {
+  grid-column: span 3;
+  background: var(--ink-card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.cap-card:hover {
+  border-color: var(--rule-lime);
+}
+
+.cap-card__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+}
+
+.cap-card__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.cap-card__desc {
+  font-size: 0.88rem;
+  color: var(--paper-soft);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.cap-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
+  gap: 6px;
+  margin-top: 6px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1100px) {
+  .cap-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap-card {
+    grid-column: span 12;
+  }
   .skills__grid {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
 }

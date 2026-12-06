@@ -1,0 +1,12 @@
+  .galaxy-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(205, 211, 255, 0.22) 0 1px, transparent 2px),
+    radial-gradient(circle at 24% 31%, rgba(180, 190, 255, 0.14) 0 1px, transparent 2px),
+    radial-gradient(circle at 71% 68%, rgba(245, 245, 242, 0.12) 0 1px, transparent 2px),
+    #090c14;
+  background-size: 38px 38px, 57px 57px, 83px 83px, auto;
+}

@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <style>html,body{background:#171917;color:#f2f0e9}</style>
 
     <!-- SEO -->
     <title>Tanmay Mhatre — Full Stack Developer | Software Developer</title>
@@ -16,23 +18,52 @@
     <meta property="og:title"       content="Tanmay Mhatre — Full Stack Developer" />
     <meta property="og:description" content="Building digital experiences through code, creativity, and problem-solving." />
     <meta property="og:type"        content="website" />
-    <meta property="og:url"         content="https://your-portfolio-url.com" />
-    <meta property="og:image"       content="/og-image.png" />
+    <!-- TODO_DEPLOYED_URL: replace with the real deployed URL after deployment -->
+    <meta property="og:url"         content="TODO_DEPLOYED_URL" />
+    <!-- TODO_DEPLOYED_URL: replace with the real absolute URL for og-image.png after deployment -->
+    <meta property="og:image"       content="TODO_DEPLOYED_URL/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card"        content="summary_large_image" />
     <meta name="twitter:title"       content="Tanmay Mhatre — Full Stack Developer" />
     <meta name="twitter:description" content="Building digital experiences through code, creativity, and problem-solving." />
-    <meta name="twitter:image"       content="/og-image.png" />
+    <meta name="twitter:image"       content="TODO_DEPLOYED_URL/og-image.png" />
 
-    <!-- Preconnect for Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#080B10" />
+    <meta name="theme-color" content="#171917" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- TODO_DEPLOYED_URL: replace with the canonical deployed URL -->
+    <link rel="canonical" href="TODO_DEPLOYED_URL">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tanmay Mhatre",
+        "jobTitle": "Full Stack Developer",
+        "url": "TODO_DEPLOYED_URL",
+        "knowsAbout": ["React", "Python", "Flask", "MySQL", "REST APIs"]
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      <main style="max-width:800px;margin:80px auto;padding:24px;font-family:Inter,Arial,sans-serif">
+        <h1>Tanmay Mhatre</h1>
+        <p>Full Stack Developer | Software Developer</p>
+        <p>Building digital experiences through engineering, creativity and technology.</p>
+        <p><a href="mailto:you@example.com">Contact: you@example.com</a></p>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

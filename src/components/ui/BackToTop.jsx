@@ -24,27 +24,27 @@ export default function BackToTop() {
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
           style={{
             position: 'fixed',
-            bottom: '32px',
-            right: '32px',
-            width: '48px',
-            height: '48px',
+            bottom: '28px',
+            right: '28px',
+            width: '46px',
+            height: '46px',
             borderRadius: '50%',
-            background: 'var(--gradient-primary)',
-            color: '#fff',
+            background: 'var(--lime)',
+            color: 'var(--ink-000)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             zIndex: 999,
-            boxShadow: '0 4px 20px rgba(99,102,241,0.4)',
-            border: 'none',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
+            border: '1px solid var(--lime)',
             cursor: 'pointer',
           }}
         >
-          <ArrowUp size={20} />
+          <ArrowUp size={18} strokeWidth={2.5} />
         </motion.button>
       )}
     </AnimatePresence>

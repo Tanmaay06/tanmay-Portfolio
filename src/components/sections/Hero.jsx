@@ -1,14 +1,14 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, ArrowDown, Download, ExternalLink, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowDown, Download, Mail } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../ui/SocialIcons';
-import { personal, typewriterRoles } from '../../data/config';
+import { personal, stats, typewriterRoles } from '../../data/config';
 import './Hero.css';
 
-function TypeWriter({ words, speed = 100, pause = 2000 }) {
+function TypeWriter({ words, speed = 85, pause = 2000 }) {
   const [displayed, setDisplayed] = useState('');
-  const [wordIdx, setWordIdx]     = useState(0);
-  const [deleting, setDeleting]   = useState(false);
+  const [wordIdx, setWordIdx] = useState(0);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     const current = words[wordIdx];
@@ -16,11 +16,13 @@ function TypeWriter({ words, speed = 100, pause = 2000 }) {
     if (!deleting && displayed === current) {
       timeout = setTimeout(() => setDeleting(true), pause);
     } else if (deleting && displayed === '') {
-      setDeleting(false);
-      setWordIdx(i => (i + 1) % words.length);
+      timeout = setTimeout(() => {
+        setDeleting(false);
+        setWordIdx((i) => (i + 1) % words.length);
+      }, 60);
     } else {
       timeout = setTimeout(() => {
-        setDisplayed(prev =>
+        setDisplayed((prev) =>
           deleting ? prev.slice(0, -1) : current.slice(0, prev.length + 1)
         );
       }, deleting ? speed / 2 : speed);
@@ -31,190 +33,252 @@ function TypeWriter({ words, speed = 100, pause = 2000 }) {
   return (
     <span className="typewriter">
       {displayed}
-      <span className="typewriter__cursor" aria-hidden="true">|</span>
+      <span className="typewriter__cursor" aria-hidden="true">_</span>
     </span>
   );
 }
 
-// Animated terminal code block on the right
-function CodeVisual() {
-  const lines = [
-    { indent: 0, text: 'const developer = {', color: 'var(--text-primary)' },
-    { indent: 1, text: "name: 'Tanmay Mhatre',",    color: 'var(--accent)' },
-    { indent: 1, text: "role: 'Full Stack Dev',",    color: 'var(--accent)' },
-    { indent: 1, text: 'skills: [',                  color: 'var(--text-primary)' },
-    { indent: 2, text: "'React', 'Python',",          color: 'var(--success, #10B981)' },
-    { indent: 2, text: "'Flask', 'MySQL',",           color: 'var(--success, #10B981)' },
-    { indent: 2, text: "'Git', 'REST APIs',",         color: 'var(--success, #10B981)' },
-    { indent: 1, text: '],',                          color: 'var(--text-primary)' },
-    { indent: 1, text: "passion: 'Building',",        color: 'var(--primary-light)' },
-    { indent: 0, text: '};',                          color: 'var(--text-primary)' },
-    { indent: 0, text: '',                            color: '' },
-    { indent: 0, text: 'developer.build();',          color: 'var(--accent)' },
+function StatCounter({ displayNum, suffix, label, sub }) {
+  const [val, setVal] = useState('0');
+  const [started, setStarted] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setStart(true); },
+      { threshold: 0.35 }
+    );
+    function setStart(v) { setStarted(v); }
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+    const numeric = parseInt(displayNum, 10);
+    if (isNaN(numeric)) return;
+
+    let current = 0;
+    const step = Math.max(1, Math.ceil(numeric / 24));
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= numeric) {
+        setVal(displayNum);
+        clearInterval(timer);
+      } else {
+        setVal(String(current).padStart(2, '0'));
+      }
+    }, 40);
+    return () => clearInterval(timer);
+  }, [started, displayNum]);
+
+  const renderedVal = isNaN(parseInt(displayNum, 10)) ? displayNum : val;
+
+  return (
+    <div ref={ref} className="stat-cell">
+      <div className="stat-cell__num">
+        <span>{started ? renderedVal : '00'}</span>
+        {suffix && <span className="stat-cell__suffix">{suffix}</span>}
+      </div>
+      <div className="stat-cell__label">{label}</div>
+      <div className="stat-cell__sub">{sub}</div>
+    </div>
+  );
+}
+
+function DeveloperStudioCard({ onNavigate }) {
+  const nodes = [
+    { label: 'ABOUT', section: 'introduction', left: '54%', top: '16%' },
+    { label: 'WORK', section: 'projects', left: '78%', top: '38%' },
+    { label: 'SKILLS', section: 'skills', left: '88%', top: '70%' },
+    { label: 'CONTACT', section: 'contact', left: '36%', top: '82%' },
   ];
 
   return (
     <motion.div
-      className="hero__code-card glass-card"
-      initial={{ opacity: 0, x: 48, rotateY: -10 }}
-      animate={{ opacity: 1, x: 0, rotateY: 0 }}
-      transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="galaxy-visual"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1.1, delay: 0.15 }}
+      aria-label="Portfolio constellation"
     >
-      {/* Window chrome */}
-      <div className="hero__code-header">
-        <div className="hero__code-dots">
-          <span style={{ background: '#FF5F57' }} />
-          <span style={{ background: '#FFBD2E' }} />
-          <span style={{ background: '#28CA41' }} />
-        </div>
-        <span className="hero__code-filename">
-          <Terminal size={12} /> portfolio.js
-        </span>
-      </div>
-      <pre className="hero__code-body" aria-label="Code visual">
-        {lines.map((line, i) => (
-          <motion.div
-            key={i}
-            className="hero__code-line"
-            initial={{ opacity: 0, x: -8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.6 + i * 0.07, duration: 0.3 }}
-          >
-            <span className="hero__code-linenum">{String(i + 1).padStart(2, '0')}</span>
-            <span style={{ color: line.color, paddingLeft: `${line.indent * 16}px` }}>
-              {line.text}
-            </span>
-          </motion.div>
-        ))}
-      </pre>
+      <svg className="galaxy-visual__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 84 C18 62, 28 66, 38 58 S52 20, 54 16" />
+        <path d="M38 58 C54 54, 63 42, 78 38" />
+        <path d="M78 38 C84 54, 86 64, 88 70" />
+        <path d="M38 58 C34 70, 32 76, 36 82" />
+        <path d="M78 38 C58 30, 43 34, 38 58" />
+      </svg>
 
-      {/* Floating badge */}
-      <motion.div
-        className="hero__badge glass-card"
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <span className="hero__badge-dot" />
-        <span>Available for opportunities</span>
-      </motion.div>
+      <div className="galaxy-visual__home">
+        <span className="galaxy-visual__ring" />
+        <span className="galaxy-visual__dot" />
+        <span className="galaxy-visual__home-label">HOME</span>
+      </div>
+
+      {nodes.map((node) => (
+        <button
+          key={node.label}
+          type="button"
+          className="galaxy-visual__node"
+          style={{ left: node.left, top: node.top }}
+          aria-label={`Navigate to ${node.label.toLowerCase()}`}
+          onClick={() => onNavigate('home', node.section)}
+        >
+          <span />
+          <b>{node.label}</b>
+        </button>
+      ))}
+
+      <span className="galaxy-visual__star galaxy-visual__star--one" />
+      <span className="galaxy-visual__star galaxy-visual__star--two" />
+      <span className="galaxy-visual__star galaxy-visual__star--three" />
     </motion.div>
   );
 }
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   return (
-    <section id="hero" className="hero section" aria-label="Hero section">
-      <div className="container hero__container">
-        {/* Left column */}
-        <div className="hero__content">
-          <motion.div
-            className="hero__label"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="hero__label-dot" />
-            👋 Hello World! Welcome to my portfolio
-          </motion.div>
+    <section id="hero" className="hero" aria-label="Landing hero">
+      <div className="hero__glow-lime" aria-hidden="true" />
+      <div className="hero__glow-cobalt" aria-hidden="true" />
 
-          <motion.h1
-            className="hero__name"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            Hi, I'm <span className="gradient-text">{personal.name}</span>.
-          </motion.h1>
+      <div className="container">
+        <div className="hero-grid">
+          {/* Left column */}
+          <div className="hero-copy">
+            <motion.div
+              className="eyebrow"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+            >
+              <span className="eyebrow-dot" />
+              MUMBAI · INDIA · COMPUTER ENGINEERING
+            </motion.div>
 
-          <motion.div
-            className="hero__role"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <TypeWriter words={typewriterRoles} />
-          </motion.div>
+            <motion.h1
+              className="hero__headline"
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+            >
+              HI, I'M TANMAY MHATRE.{' '}
+              <span className="lime-text">BUILDING</span>{' '}
+              DIGITAL WORK{' '}
+              <span className="muted-slash">/</span>{' '}
+              END TO END.
+            </motion.h1>
 
-          <motion.p
-            className="hero__tagline"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            {personal.tagline}
-          </motion.p>
+            <motion.div
+              className="hero__role-pill"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.16 }}
+            >
+              <span className="hero__role-prefix">ROLE &gt;</span>
+              <TypeWriter words={typewriterRoles} />
+            </motion.div>
 
-          <motion.p
-            className="hero__sub"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-          >
-            Full Stack Developer focused on creating responsive, scalable, and user-friendly web applications.
-          </motion.p>
+            <motion.p
+              className="hero__subcopy"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.22 }}
+            >
+              {personal.tagline} Full Stack Developer focused on creating responsive React
+              interfaces, scalable Python &amp; Flask APIs, and structured MySQL databases.
+            </motion.p>
 
-          {/* CTA Buttons */}
-          <motion.div
-            className="hero__cta"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-          >
-            <a href="#projects" className="btn btn-primary" id="hero-explore-btn" onClick={e => { e.preventDefault(); document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }); }}>
-              <ExternalLink size={16} />
-              Explore My Work
-            </a>
-            <a href={personal.resume} download className="btn btn-outline" id="hero-resume-btn">
-              <Download size={16} />
-              Download Resume
-            </a>
-            <a href="#contact" className="btn btn-ghost" id="hero-contact-btn" onClick={e => { e.preventDefault(); document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }}>
-              <Mail size={16} />
-              Let's Connect
-            </a>
-          </motion.div>
+            {/* Primary Actions */}
+            <motion.div
+              className="hero__actions"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.28 }}
+            >
+              <button
+                type="button"
+                className="btn btn-primary"
+                id="hero-explore-btn"
+                onClick={() => onNavigate('home', 'projects')}
+              >
+                Explore My Work
+                <ArrowRight size={15} />
+              </button>
 
-          {/* Social Icons */}
-          <motion.div
-            className="hero__social"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-          >
-            <a href={personal.github}   target="_blank" rel="noopener noreferrer" className="hero__social-btn" aria-label="GitHub"   id="hero-github-link">
-              <GitHubIcon size={18} />
-            </a>
-            <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="hero__social-btn" aria-label="LinkedIn" id="hero-linkedin-link">
-              <LinkedInIcon size={18} />
-            </a>
-            <a href={`mailto:${personal.email}`}                                   className="hero__social-btn" aria-label="Email"    id="hero-email-link">
-              <Mail size={18} />
-            </a>
-          </motion.div>
+              <button
+                type="button"
+                className="btn btn-ghost"
+                id="hero-contact-btn"
+                onClick={() => onNavigate('contact', 'intake')}
+              >
+                Start a Project
+              </button>
+
+              {personal.resume && (
+                <a href={personal.resume} download className="btn btn-ghost" id="hero-resume-btn">
+                  <Download size={14} /> Resume
+                </a>
+              )}
+            </motion.div>
+
+            {/* Meta Strip + Socials */}
+            <motion.div
+              className="hero-meta"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.36 }}
+            >
+              <div className="hero-meta__facts">
+                <span>FULL STACK · REACT + FLASK</span>
+                <span className="muted-slash">·</span>
+                <span>24HR HACKATHON TOP 8</span>
+              </div>
+
+              <div className="hero__social">
+                {personal.github && <a href={personal.github} target="_blank" rel="noopener noreferrer" className="hero__social-btn" aria-label="GitHub" id="hero-github-link"><GitHubIcon size={16} /></a>}
+                {personal.linkedin && <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className="hero__social-btn" aria-label="LinkedIn" id="hero-linkedin-link"><LinkedInIcon size={16} /></a>}
+                {personal.email && <a href={`mailto:${personal.email}`} className="hero__social-btn" aria-label="Email" id="hero-email-link"><Mail size={16} /></a>}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right column */}
+          <DeveloperStudioCard onNavigate={onNavigate} />
         </div>
 
-        {/* Right column — Code visual */}
-        <div className="hero__visual">
-          <CodeVisual />
+        {/* 4-Cell Brivon Stat Strip */}
+        <div className="stat-strip" aria-label="Portfolio statistics">
+          {stats.map((item) => (
+            <StatCounter
+              key={item.label}
+              displayNum={item.displayNum}
+              suffix={item.suffix}
+              label={item.label}
+              sub={item.sub}
+            />
+          ))}
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="hero__scroll-wrap">
+          <button
+            type="button"
+            className="hero__scroll-indicator"
+            onClick={() => onNavigate('home', 'projects')}
+            aria-label="Scroll to selected work"
+          >
+            <span>SCROLL TO WORK</span>
+            <motion.span
+              animate={{ y: [0, 5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ArrowDown size={14} />
+            </motion.span>
+          </button>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="hero__scroll-indicator"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.5 }}
-        aria-label="Scroll down"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown size={20} />
-        </motion.div>
-        <span>Scroll down</span>
-      </motion.div>
     </section>
   );
 }

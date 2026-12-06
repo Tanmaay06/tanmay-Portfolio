@@ -1,127 +1,102 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { MapPin, GraduationCap, User } from 'lucide-react';
+import { useState } from 'react';
+import { MapPin, GraduationCap } from 'lucide-react';
 import { personal, education, stats } from '../../data/config';
-import { FadeInUp, SlideIn, StaggerContainer, StaggerItem } from '../animations/Animated';
+import { FadeInUp, SlideIn } from '../animations/Animated';
 import './About.css';
 
-function AnimatedCounter({ target, label, icon }) {
-  const [count, setCount]   = useState(0);
-  const [started, setStart] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setStart(true); },
-      { threshold: 0.5 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!started) return;
-    // Parse numeric part (handles "10+" etc.)
-    const numeric = parseInt(target, 10);
-    const suffix  = target.replace(/[0-9]/g, '');
-    if (isNaN(numeric)) { setCount(target); return; }
-
-    let start = 0;
-    const duration = 1800;
-    const step = numeric / (duration / 16);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= numeric) { setCount(`${numeric}${suffix}`); clearInterval(timer); }
-      else                  { setCount(`${Math.floor(start)}${suffix}`); }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [started, target]);
-
-  return (
-    <div ref={ref} className="about__stat card">
-      <div className="about__stat-value">{started ? count : '0'}</div>
-      <div className="about__stat-label">{label}</div>
-    </div>
-  );
-}
-
 export default function About() {
-  return (
-    <section id="about" className="section about" aria-labelledby="about-title">
-      <div className="container">
-        {/* Header */}
-        <FadeInUp>
-          <span className="section-label"><User size={12}/> About Me</span>
-          <h2 className="section-title" id="about-title">
-            Crafting Code,<br />
-            <span className="gradient-text">Solving Problems</span>
-          </h2>
-        </FadeInUp>
+  const [avatarErr, setAvatarErr] = useState(false);
+  const showAvatar = Boolean(personal.avatar) && personal.avatar !== '/avatar.jpg' && !avatarErr;
 
-        <div className="about__grid">
-          {/* Left — Avatar + Education */}
+  return (
+    <section id="about" className="section tile-section chapter" aria-labelledby="about-title">
+      <div className="container">
+        <div className="chapter-grid">
+          {/* Left column: Chapter Title + Avatar + Education */}
           <SlideIn from="left">
-            <div className="about__left">
-              {/* Avatar */}
-              <div className="about__avatar-wrapper">
-                {personal.avatar && personal.avatar !== '/avatar.jpg' ? (
-                  <img src={personal.avatar} alt={`${personal.name} profile photo`} className="about__avatar" />
-                ) : (
-                  <div className="about__avatar-placeholder" aria-label="Profile photo placeholder">
-                    <span>{personal.firstName[0]}</span>
-                  </div>
-                )}
-                <div className="about__avatar-ring" aria-hidden="true" />
-                <motion.div
-                  className="about__avatar-badge glass-card"
-                  animate={{ y: [0, -6, 0] }}
-                  transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <MapPin size={12} style={{ color: 'var(--accent)' }} />
-                  <span>{personal.location}</span>
-                </motion.div>
+            <div className="chapter__left">
+              <span className="eyebrow">
+                <span className="eyebrow-dot" />
+                Chapter 01 · About Me
+              </span>
+              <h2 className="section-title" id="about-title">
+                CRAFTING CODE, SOLVING REAL PROBLEMS.
+              </h2>
+
+              <div className="chapter__profile">
+                <div className="chapter__avatar-box">
+                  {showAvatar ? (
+                    <img
+                      src={personal.avatar}
+                      alt={`${personal.name} profile`}
+                      className="chapter__avatar"
+                      onError={() => setAvatarErr(true)}
+                    />
+                  ) : (
+                    <div className="chapter__avatar-placeholder" aria-label="Profile photo placeholder">
+                      <span>{personal.firstName[0]}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="chapter__profile-meta">
+                  <p className="chapter__profile-name">{personal.name}</p>
+                  <p className="chapter__profile-loc">
+                    <MapPin size={13} /> {personal.location}
+                  </p>
+                  <p className="chapter__profile-role">{personal.role}</p>
+                </div>
               </div>
 
-              {/* Education */}
-              <div className="about__education card">
-                <div className="about__education-title">
-                  <GraduationCap size={16} style={{ color: 'var(--primary)' }} />
-                  <span>Education</span>
+              {/* Education list */}
+              <div className="chapter__edu">
+                <div className="chapter__edu-head">
+                  <GraduationCap size={15} />
+                  <span>EDUCATION</span>
                 </div>
-                {education.map((edu, i) => (
-                  <div key={i} className="about__edu-item">
-                    <p className="about__edu-degree">{edu.degree}</p>
-                    <p className="about__edu-inst">{edu.institution}</p>
-                    <div className="about__edu-meta">
-                      <span className="tag">{edu.duration}</span>
-                      <span className="tag">{edu.grade}</span>
+                <div className="split-fact-list split-fact-list--tile">
+                  {education.map((edu, i) => (
+                    <div key={i} className="split-fact-row">
+                      <div className="split-fact-row__key">{edu.duration}</div>
+                      <div className="split-fact-row__val">
+                        <strong>{edu.degree}</strong>
+                        <span>{edu.institution} · {edu.grade}</span>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
             </div>
           </SlideIn>
 
-          {/* Right — Bio + Stats */}
+          {/* Right column: Bio + Pull Quote + Stat Tiles */}
           <SlideIn from="right">
-            <div className="about__right">
-              <div className="about__bio">
+            <div className="chapter__right">
+              <div className="chapter__bio">
                 {personal.bio.split('\n\n').map((para, i) => (
-                  <p key={i} className="about__bio-para">{para.trim()}</p>
+                  <p key={i} className="chapter__bio-para">
+                    {para.trim()}
+                  </p>
                 ))}
               </div>
 
-              {/* Stats */}
-              <div className="about__stats">
-                {stats.map((stat) => (
-                  <AnimatedCounter
-                    key={stat.label}
-                    target={stat.value}
-                    label={stat.label}
-                    icon={stat.icon}
-                  />
-                ))}
-              </div>
+              <blockquote className="chapter__quote">
+                &ldquo;GOOD SOFTWARE FEELS OBVIOUS IN HINDSIGHT — CLEAN INTERFACES, SOLID REST APIS, AND A SCHEMA THAT HOLDS UP.&rdquo;
+                <footer>— {personal.name.toUpperCase()}</footer>
+              </blockquote>
+
+              <FadeInUp delay={0.1}>
+                <div className="chapter__stats" aria-label="Editable achievements summary">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="chapter__stat-tile">
+                      <span className="chapter__stat-num">
+                        {stat.displayNum}
+                        {stat.suffix}
+                      </span>
+                      <span className="chapter__stat-label">{stat.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </FadeInUp>
             </div>
           </SlideIn>
         </div>
