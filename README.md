@@ -153,22 +153,3 @@ npm run preview
 ```
 
 ---
-
-## 🌐 Deployment Instructions
-
-### Deploy to Vercel (Recommended)
-1. Push this repository to GitHub.
-2. Visit [Vercel](https://vercel.com/) and click **"Add New Project"**.
-3. Import your GitHub repository.
-4. Framework preset: **Vite** (auto-detected).
-5. Click **Deploy**.
-
-### Deploy to Netlify
-1. Connect your repository on [Netlify](https://www.netlify.com/).
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Click **Deploy Site**.
-
-### Deploy to GitHub Pages
-1. In `vite.config.js`, set `base: '/<repository-name>/'`.
-2. Run `npm run build` and publish the `dist` folder via `gh-pages` package or GitHub Actions.
