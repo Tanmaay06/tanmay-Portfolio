@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { personal } from '../data/config';
+import TechOrbit from './TechOrbit';
 import './ExactPortfolio.css';
 
 function SplitTitle({ children }) {
@@ -394,7 +395,7 @@ export default function ExactPortfolio() {
             <div className="soc hi"><ExternalLink href={personal.github}>GitHub</ExternalLink><ExternalLink href={personal.linkedin}>LinkedIn</ExternalLink><ExternalLink href={emailHref}>Email</ExternalLink></div>
             <button className="sc hi" type="button" onClick={() => go('about')}><i /><span className="mono">Scroll</span></button>
           </div>
-          <div className="stage hi"><div className="deck"><div className="lay" /><div className="lay"><span className="mono">Frontend</span><b>React</b></div><div className="lay"><span className="mono">Backend</span><b>Flask · MySQL</b></div></div></div>
+          <TechOrbit className="hi" />
         </div></div></section>
 
         <section id="about"><div className="wrap"><div className="sh"><span className="mono">01 — About</span><SplitTitle>Engineer by training, builder by habit.</SplitTitle></div>
